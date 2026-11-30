@@ -1,0 +1,13 @@
+#!/bin/sh
+# krieger: replace LG's power-on/off chimes with our own sounds
+# (ours: Interstellar, "Cornfield Chase": on = the organ entrance, off = the final chord).
+# Bind-mounts our raw pcm (s16le mono 44.1k) over the stock files; audiod loads them on demand.
+rc=0
+for n in power-on power-off; do
+  SRC=/var/lib/webosbrew/powersound-k/$n-ondemand.pcm
+  DST=/usr/share/audiod/systemsounds/$n-ondemand.pcm
+  [ -s "$SRC" ] || continue
+  grep -q " $DST " /proc/mounts && continue
+  mount --bind "$SRC" "$DST" || rc=1
+done
+exit $rc
