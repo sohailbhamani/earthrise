@@ -26,7 +26,8 @@ On webOS 7 (2022 models):
 - **A new screensaver.** A small spinning Earth with a quiet clock on black. It
   moves to a new spot every 30 seconds so nothing burns in.
 - **Extras.** Rename an input (HDMI 1 to "PS5"). Reconnect a Bluetooth soundbar
-  every time the TV turns on.
+  every time the TV turns on. Swap LG's power-on and power-off chimes for your
+  own sounds.
 
 Everything runs on the TV. No computer, server or account is needed after
 setup.
@@ -138,6 +139,9 @@ find the address:
 ssh -tt root@<tv-ip> "luna-send -n 1 -f luna://com.webos.service.bluetooth2/device/getStatus '{}'"
 ```
 
+For your own power-on and power-off sounds, see
+[`docs/10-power-sounds.md`](docs/10-power-sounds.md).
+
 The full details, including how the Earth is drawn, the data sources and their
 credits, are in
 [`docs/09-earth-clock-and-layout.md`](docs/09-earth-clock-and-layout.md).
@@ -149,6 +153,7 @@ credits, are in
 - **Screensaver:** delete `init.d/72-screensaver-k` and reboot.
 - **Weather and soundbar:** delete `init.d/81-earthclock-k` and
   `init.d/80-soundbar-k`, then reboot.
+- **Power sounds:** delete `init.d/73-powersound-k` and reboot.
 
 Nothing in LG's own files changes. The hooks lay a copy over them at every
 boot, and without the hook the copy is ignored.
@@ -190,6 +195,8 @@ doc linked in the table. webOS 4.5 uses its own hook in `hooks/webos4.5/`.
   running several TVs
 - [`docs/05-apps-and-settings.md`](docs/05-apps-and-settings.md): the homebrew
   apps worth installing, and the privacy settings
+- [`docs/10-power-sounds.md`](docs/10-power-sounds.md): your own power-on and
+  power-off sounds
 
 ## Credits
 
