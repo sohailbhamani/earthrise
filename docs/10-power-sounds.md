@@ -50,8 +50,13 @@ This repo ships the hook and a converter, but no audio. Bring your own clip.
    ssh root@<tv-ip> sha256sum /var/lib/webosbrew/powersound-k/power-on-ondemand.pcm /usr/share/audiod/systemsounds/power-on-ondemand.pcm
    ```
 
-To swap a sound later, copy a new `.pcm` over the old one in
-`powersound-k/`. The mount follows the file, so the next power-on plays it.
+To swap a sound later, copy the new `.pcm` into `powersound-k/`, then remount
+so the TV picks up the new file (a copy tool that replaces the file instead of
+overwriting it in place leaves the old one mounted):
+
+```sh
+ssh root@<tv-ip> 'umount /usr/share/audiod/systemsounds/power-on-ondemand.pcm; /var/lib/webosbrew/init.d/73-powersound-k'
+```
 
 ## Limits
 
